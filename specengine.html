@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecEngine — Şartname Derleme (Demo)</title>
+<style>
+:root{--char:#20222A;--char2:#2b2e38;--cream:#F4EFE6;--paper:#FCFAF5;--ink:#2b2b2b;--mut:#8a8374;
+ --line:#E6DECD;--gold:#C9A84C;--gold-d:#A8872F;--green:#2E7D32;--red:#B3402F;--amber:#C08A2E;--wood:#9A6B3F;--teal:#2f7e78;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;}
+body{background:var(--cream);color:var(--ink);}
+.bar{background:var(--char);color:#fff;}
+.bar .in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.brand{font-weight:800;letter-spacing:2px;font-size:17px;display:flex;align-items:center;gap:10px;}
+.brand span{color:var(--gold);}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block;}
+.bar .right{display:flex;align-items:center;gap:14px;}
+.role{font-size:12px;color:#d7cfbd;}
+.role b{color:#fff;}
+.pdfbtn{background:var(--gold);color:#20222A;font-weight:800;font-size:13px;letter-spacing:.3px;padding:9px 16px;border-radius:8px;border:none;}
+.subbar{background:var(--char2);color:#c9bfa8;font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.subbar .in{max-width:1180px;margin:0 auto;padding:8px 22px;}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 22px 40px;display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start;}
+/* sidebar */
+.side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;}
+.side h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-d);font-weight:800;margin-bottom:12px;}
+.ai{background:#F1F6F4;border:1px solid #cfe3dd;border-radius:9px;padding:11px 12px;margin-bottom:14px;}
+.ai .lbl{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:.5px;}
+.ai .q{font-size:12.5px;color:#2c3b38;margin-top:5px;font-style:italic;}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.chip{font-size:11.5px;padding:6px 11px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#5f5a4f;}
+.chip.on{background:var(--char);color:#fff;border-color:var(--char);}
+.plist{display:flex;flex-direction:column;gap:7px;}
+.pitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;}
+.pitem.sel{border-color:var(--gold);background:#FBF6E9;}
+.box{width:19px;height:19px;border-radius:5px;border:2px solid #c3b89c;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:800;}
+.box.c{background:var(--green);border-color:var(--green);}
+.pitem .nm{font-size:13px;font-weight:700;color:#2a2a2a;}
+.pitem .cd{font-size:11px;color:#8a8374;margin-top:1px;}
+.addbtn{margin-top:12px;width:100%;background:#fff;border:1px dashed #c3b89c;color:#6a6559;font-size:12.5px;font-weight:700;padding:9px;border-radius:9px;}
+/* main doc */
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.dochead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;}
+.dochead .t{font-family:Georgia,serif;font-size:21px;color:#1b1b1b;}
+.dochead .m{font-size:12px;color:#6a6559;margin-top:4px;}
+.src{font-size:10.5px;color:var(--teal);font-weight:700;border:1px solid #cfe3dd;background:#F1F6F4;border-radius:7px;padding:5px 9px;white-space:nowrap;}
+.render{margin:18px 22px 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(#cfe7f2,#eaf3ea);position:relative;}
+.render .cap{position:absolute;left:12px;top:10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#5c6b55;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:6px;}
+.block{margin:14px 22px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;}
+.block .bh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #efe7d6;padding-bottom:8px;margin-bottom:10px;}
+.block .bh .n{font-size:15px;font-weight:800;color:#20201f;}
+.block .bh .c{font-size:11.5px;color:#8a8374;font-weight:700;}
+.specrow{display:flex;gap:8px;font-size:12.5px;padding:4px 0;color:#3a382f;}
+.specrow .k{width:150px;flex:none;color:#6a6559;}
+.specrow .v{font-weight:600;color:#262626;}
+.chgline{display:flex;align-items:center;gap:8px;}
+.old{text-decoration:line-through;color:#b06a5e;font-weight:600;}
+.new{color:var(--green);font-weight:800;}
+.chgbadge{font-size:10px;font-weight:800;letter-spacing:.3px;background:#eaf3ea;color:#2E7D32;border:1px solid #cfe3cf;border-radius:12px;padding:3px 9px;}
+.stds{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+.std{font-size:11px;font-weight:700;color:#5f5a4f;background:#F6F1E6;border:1px solid var(--line);border-radius:7px;padding:5px 9px;}
+/* change callout */
+.callout{margin:14px 22px;background:#FBF7EE;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;padding:13px 16px;font-size:12.5px;line-height:1.5;color:#4a463d;}
+.callout b{color:#20201f;}
+/* audit strip */
+.audit{margin:16px 22px 20px;border-top:1px dashed #d8cfb9;padding-top:12px;display:flex;flex-wrap:wrap;gap:16px;font-size:11.5px;color:#6a6559;}
+.audit b{color:#3a372f;}
+.hon{margin:0 22px 20px;background:#FBF7EE;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:9px;padding:11px 15px;font-size:11.5px;color:#5c584d;line-height:1.5;}
+.hon b{color:#3a372f;}
+</style></head>
+<body>
+<div class="bar"><div class="in">
+  <div class="brand"><span class="dot"></span>SPEC<span>ENGINE</span></div>
+  <div class="right"><div class="role">Oturum: <b>Gamze P.</b> · Üretim Yetkilisi</div><button class="pdfbtn">⤓ Tek Tıkla PDF Oluştur</button></div>
+</div></div>
+<div class="subbar"><div class="in">Şartname Derleme · Demo · Yapısan Park için konsept</div></div>
+
+<div class="wrap">
+  <!-- SIDEBAR -->
+  <div class="side">
+    <h3>Ürün Ekle</h3>
+    <div class="ai"><div class="lbl">◆ AI YARDIMCISI</div><div class="q">"Engelsiz, 3–12 yaş, akasya oyun grubu şartnamesi var mı?" → sistem kendi veritabanından bulur.</div></div>
+    <div class="filters">
+      <span class="chip on">Oyun Grupları</span><span class="chip">Salıncak</span><span class="chip">Kaydırak</span>
+      <span class="chip">Aksesuar</span><span class="chip">Spor Aletleri</span><span class="chip">Kent Mob.</span>
+    </div>
+    <div class="plist">
+      <div class="pitem sel"><div class="box c">✓</div><div><div class="nm">Akasya Doğal Oyun Grubu</div><div class="cd">AKS-204 · 3–12 yaş</div></div></div>
+      <div class="pitem sel"><div class="box c">✓</div><div><div class="nm">Çift Salıncak (akasya)</div><div class="cd">SAL-112 · doğal ahşap</div></div></div>
+      <div class="pitem sel"><div class="box c">✓</div><div><div class="nm">Engelsiz Tahterevalli</div><div class="cd">ENG-118 · erişilebilir</div></div></div>
+      <div class="pitem"><div class="box"></div><div><div class="nm">Paslanmaz Kaydırak</div><div class="cd">KYD-301</div></div></div>
+      <div class="pitem"><div class="box"></div><div><div class="nm">Dış Mekân Spor Seti</div><div class="cd">SPR-220</div></div></div>
+    </div>
+    <button class="addbtn">+ Tek tek ekle / çoklu seç</button>
+  </div>
+
+  <!-- DOC -->
+  <div class="doc">
+    <div class="dochead">
+      <div><div class="t">Teknik Şartname — Doğal Ahşap Oyun Alanı</div><div class="m">Proje: Millet Bahçesi · 3 ürün seçildi · otomatik derlendi</div></div>
+      <div class="src">● SpecEngine veritabanından</div>
+    </div>
+
+    <div class="render" style="height:200px">
+      <div class="cap">Render / renkli görsel — en üstte</div>
+      <svg viewBox="0 0 900 200" width="100%" height="200" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="150" width="900" height="50" fill="#9ec08a"/>
+        <!-- swing -->
+        <line x1="120" y1="60" x2="90" y2="150" stroke="#9A6B3F" stroke-width="7"/>
+        <line x1="120" y1="60" x2="200" y2="150" stroke="#9A6B3F" stroke-width="7"/>
+        <line x1="120" y1="60" x2="260" y2="150" stroke="#9A6B3F" stroke-width="7"/>
+        <line x1="120" y1="62" x2="260" y2="62" stroke="#B8824E" stroke-width="6"/>
+        <line x1="150" y1="63" x2="150" y2="120" stroke="#6b4a2a" stroke-width="3"/><rect x="140" y="120" width="22" height="7" rx="2" fill="#6b4a2a"/>
+        <line x1="210" y1="63" x2="210" y2="120" stroke="#6b4a2a" stroke-width="3"/><rect x="200" y="120" width="22" height="7" rx="2" fill="#6b4a2a"/>
+        <!-- tower + roof + slide -->
+        <rect x="430" y="95" width="90" height="60" fill="#B8824E"/>
+        <rect x="430" y="88" width="90" height="12" fill="#8a5a30"/>
+        <polygon points="420,88 530,88 475,48" fill="#C06A3A"/>
+        <polygon points="475,55 500,66 486,78" fill="#d98b5a" opacity=".5"/>
+        <line x1="430" y1="150" x2="430" y2="95" stroke="#6b4a2a" stroke-width="6"/>
+        <line x1="520" y1="150" x2="520" y2="95" stroke="#6b4a2a" stroke-width="6"/>
+        <polygon points="520,105 600,150 585,150 520,118" fill="#c9a24c"/>
+        <!-- small climber -->
+        <line x1="660" y1="150" x2="660" y2="100" stroke="#9A6B3F" stroke-width="6"/>
+        <line x1="720" y1="150" x2="720" y2="100" stroke="#9A6B3F" stroke-width="6"/>
+        <line x1="660" y1="110" x2="720" y2="110" stroke="#B8824E" stroke-width="5"/>
+        <line x1="660" y1="128" x2="720" y2="128" stroke="#B8824E" stroke-width="5"/>
+        <circle cx="815" cy="55" r="26" fill="#f3d98a" opacity=".8"/>
+      </svg>
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="n">Akasya Doğal Oyun Grubu</span><span class="c">AKS-204</span></div>
+      <div class="specrow"><span class="k">Kullanıcı yaş aralığı</span><span class="v">3–12 yaş · 20 kullanıcı</span></div>
+      <div class="specrow"><span class="k">Ana malzeme</span><span class="v">Akasya doğal ahşap (FSC) · paslanmaz bağlantı</span></div>
+      <div class="specrow"><span class="k">Direk çapı</span><span class="v"><span class="chgline"><span class="old">20 mm</span><span class="new">→ 18 mm</span><span class="chgbadge">● ÜRETİM EKİBİ GÜNCELLEDİ</span></span></span></div>
+      <div class="specrow"><span class="k">Serbest düşme yüks.</span><span class="v">≤ 1,50 m · darbe emici zemin gerekir</span></div>
+      <div class="stds">
+        <span class="std">TS EN 1176-1</span><span class="std">TS EN 1176-3 (kaydırak)</span><span class="std">TS EN 1177 (zemin)</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Tek doğruluk kaynağı çalışıyor:</b> Üretim ekibi direk çapını <b>20 → 18 mm</b> olarak güncelledi; değişiklik
+      <b>bu ürünü kullanan tüm şartnamelere</b> otomatik yansıdı. Artık "üretim başka, kâğıt başka" yok — ana dosyadan
+      yanlışlıkla silme de yok.
+    </div>
+
+    <div class="block">
+      <div class="bh"><span class="n">Çift Salıncak (akasya)</span><span class="c">SAL-112</span></div>
+      <div class="specrow"><span class="k">Malzeme</span><span class="v">Akasya doğal ahşap · galvaniz zincir</span></div>
+      <div class="specrow"><span class="k">Standart</span><span class="v">Salıncak güvenlik mesafeleri</span></div>
+      <div class="stds"><span class="std">TS EN 1176-1</span><span class="std">TS EN 1176-2 (salıncak)</span><span class="std">TS EN 1177</span></div>
+    </div>
+
+    <div class="audit">
+      <span>Son değişiklik: <b>Direk çapı 20 → 18 mm</b> · Üretim Ekibi · 2 gün önce · gerekçe: üretim standardı</span>
+      <span>Derleyen: <b>Satış · Gamze P.</b></span>
+      <span>Bu şartnameyi en son indiren: <b>Mühendislik · 1 gün önce</b></span>
+    </div>
+    <div class="hon"><b>Dürüst sınır:</b> Temsilî demo veri. Canlı sistemde yetki/gizlilik rolleri, değişiklik geçmişi ve indirme kayıtları tutulur; şartname güncel veritabanından derlenir. <b>Sistem derler — kararı yetkili verir.</b></div>
+  </div>
+</div>
+</body></html>
