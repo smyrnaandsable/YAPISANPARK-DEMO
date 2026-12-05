@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign Core — İhale Zekâsı (Demo)</title>
+<style>
+:root{--char:#20222A;--char2:#2b2e38;--cream:#F6F1E8;--paper:#FCFAF5;--ink:#2b2b2b;
+ --mut:#8a8374;--line:#E6DECD;--gold:#C9A84C;--gold-d:#A8872F;--green:#2E7D32;--red:#B3402F;--amber:#C08A2E;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;}
+body{background:var(--cream);color:var(--ink);}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 48px;}
+/* top bar */
+.bar{background:var(--char);color:#fff;}
+.bar .in{max-width:1120px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
+.brand{font-weight:800;letter-spacing:3px;font-size:16px;}
+.brand span{color:var(--gold);}
+.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(201,168,76,.6);color:var(--gold);padding:4px 10px;border-radius:12px;}
+/* header */
+.head{padding:34px 0 10px;}
+.eyebrow{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-d);font-weight:800;}
+h1{font-family:Georgia,serif;font-size:34px;color:#1b1b1b;margin:8px 0 6px;letter-spacing:-.3px;}
+.sub{font-size:15px;color:#5f5a4f;line-height:1.5;max-width:720px;}
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 10px;}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+.tile .n{font-family:Georgia,serif;font-size:30px;font-weight:700;color:#1b1b1b;line-height:1;}
+.tile .n.g{color:var(--green);} .tile .n.gold{color:var(--gold-d);}
+.tile .l{font-size:12px;color:#6a6559;margin-top:7px;line-height:1.35;}
+/* section label */
+.slabel{display:flex;align-items:center;gap:10px;margin:26px 0 12px;}
+.slabel h2{font-family:Georgia,serif;font-size:19px;color:#1b1b1b;}
+.slabel .rule{flex:1;height:1px;background:var(--line);}
+/* tender cards */
+.row{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:11px;display:grid;
+ grid-template-columns:1fr 150px 128px;gap:16px;align-items:center;}
+.row .main .t{font-size:15.5px;font-weight:700;color:#1f1f1f;}
+.row .main .meta{font-size:12.5px;color:#6a6559;margin-top:4px;}
+.row .main .reason{font-size:12.5px;color:#4a463d;margin-top:7px;line-height:1.45;}
+.row .main .reason b{color:#20201f;}
+.crit{font-size:11px;font-weight:700;letter-spacing:.3px;padding:5px 9px;border-radius:7px;text-align:center;line-height:1.3;}
+.crit.q{background:#eaf3ea;color:#2E7D32;border:1px solid #cfe3cf;}
+.crit.p{background:#f6ece9;color:#B3402F;border:1px solid #e8cfc8;}
+.score{text-align:center;}
+.score .fit{font-family:Georgia,serif;font-size:30px;font-weight:700;line-height:1;}
+.score .fit.hi{color:var(--green);} .score .fit.md{color:var(--amber);} .score .fit.lo{color:var(--red);}
+.score .flbl{font-size:10px;color:#8a8374;letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+.badge{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 10px;border-radius:14px;}
+.badge.go{background:var(--green);color:#fff;} .badge.maybe{background:var(--amber);color:#fff;} .badge.skip{background:var(--red);color:#fff;}
+/* honesty footer */
+.hon{background:#FBF7EE;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;
+ padding:14px 18px;font-size:12.5px;color:#5c584d;line-height:1.55;margin-top:22px;}
+.hon b{color:#3a372f;}
+.foot{margin-top:18px;font-size:11.5px;color:#8a8374;text-align:center;line-height:1.6;}
+.foot b{color:#5f5a4f;}
+@media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.row .crit,.row .score{text-align:left}}
+</style></head>
+<body>
+<div class="bar"><div class="in"><div class="brand">SOVEREIGN <span>CORE</span></div><div class="tag">İhale Zekâsı · Demo</div></div></div>
+<div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Tender Intelligence · Haftalık Özet</div>
+    <h1>Bütün ihaleleri değil — <span style="color:#A8872F">doğru</span> ihaleyi gösterir.</h1>
+    <div class="sub">EKAP ilanlarını tarar, gürültüyü temizler ve her ihaleyi <b>"premium konumunuzda kazanır mı?"</b>
+    sorusuna göre skorlar. Amaç her ihaleye girmek değil; eforu <b>kazanılabilir</b> ihaleye yöneltmek.</div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="n">142</div><div class="l">Bu hafta taranan EKAP ilanı</div></div>
+    <div class="tile"><div class="n gold">11</div><div class="l">Oyun grubu / park ile ilgili (gürültü elendi)</div></div>
+    <div class="tile"><div class="n g">4</div><div class="l">Premium konuma uygun — <b>gir</b></div></div>
+    <div class="tile"><div class="n">~₺24M</div><div class="l">Uygun ihalelerin tahmini toplam bütçesi</div></div>
+  </div>
+
+  <div class="slabel"><h2>Öncelikli ihaleler</h2><div class="rule"></div></div>
+
+  <div class="row">
+    <div class="main">
+      <div class="t">Z Belediyesi — Doğal Ahşap Oyun Alanı Alımı & Montajı</div>
+      <div class="meta">Ege · Yaklaşık ₺6,2M · Açık ihale · Şartnamede "doğal ahşap malzeme" şartı</div>
+      <div class="reason"><b>Tam USP eşleşmesi:</b> şartname doğrudan doğal ahşap istiyor — akasya seriniz burada rakipsiz. Kalite-puanlı kriter fiyat baskısını düşürür.</div>
+    </div>
+    <div class="crit q">Ekonomik açıdan<br>en avantajlı<br>(kalite puanlı)</div>
+    <div class="score"><div class="fit hi">96</div><div class="flbl">Fit skoru</div><span class="badge go">● GİR</span></div>
+  </div>
+
+  <div class="row">
+    <div class="main">
+      <div class="t">X Büyükşehir Belediyesi — Çocuk Oyun Grubu & Kent Mobilyası Alımı</div>
+      <div class="meta">Ege · Yaklaşık ₺9,8M · Açık ihale · Teknik puan ağırlıklı</div>
+      <div class="reason"><b>Kalite ağırlıklı büyük ihale:</b> tasarım/dayanıklılık puanları yüksek; premium ahşap + engelsiz seri öne çıkar. İzpark kent mobilyası çapraz satış fırsatı.</div>
+    </div>
+    <div class="crit q">Ekonomik açıdan<br>en avantajlı<br>(kalite puanlı)</div>
+    <div class="score"><div class="fit hi">92</div><div class="flbl">Fit skoru</div><span class="badge go">● GİR</span></div>
+  </div>
+
+  <div class="row">
+    <div class="main">
+      <div class="t">V Karma Proje — Otel/Rezidans Rekreasyon Alanı (özel sektör)</div>
+      <div class="meta">Ege · ~₺4,1M · Doğrudan teklif · Premium beklenti</div>
+      <div class="reason"><b>Fiyat baskısı düşük:</b> özel sektör premium estetiği ödüllendirir; doğal ahşabın görsel değeri tam burada para eder.</div>
+    </div>
+    <div class="crit q">Özel sektör ·<br>kalite odaklı</div>
+    <div class="score"><div class="fit hi">85</div><div class="flbl">Fit skoru</div><span class="badge go">● GİR</span></div>
+  </div>
+
+  <div class="row">
+    <div class="main">
+      <div class="t">W Belediyesi — Engelsiz (Erişilebilir) Oyun Grubu Alımı</div>
+      <div class="meta">Marmara · ~₺3,0M · Açık ihale · Fiyat + teknik</div>
+      <div class="reason"><b>Seriniz var ama rekabet orta:</b> engelsiz seri güçlü yanınız; lojistik mesafe ve fiyat kurgusuna göre değerlendir.</div>
+    </div>
+    <div class="crit q">Fiyat + teknik<br>karma</div>
+    <div class="score"><div class="fit md">78</div><div class="flbl">Fit skoru</div><span class="badge maybe">● DEĞERLENDİR</span></div>
+  </div>
+
+  <div class="slabel"><h2>Girmeyin — eforu boşa harcar</h2><div class="rule"></div></div>
+
+  <div class="row">
+    <div class="main">
+      <div class="t">U Belediyesi — Metal Çocuk Oyun Grubu Alımı</div>
+      <div class="meta">İç Anadolu · ~₺2,0M · Açık ihale · Metal malzeme şartı</div>
+      <div class="reason"><b>Sizin sahanız değil:</b> saf metal + en düşük fiyat → Polfisan/Cemer ucuzu kazanır. Premium ahşap burada fiyatla cezalandırılır.</div>
+    </div>
+    <div class="crit p">En düşük<br>fiyat</div>
+    <div class="score"><div class="fit lo">28</div><div class="flbl">Fit skoru</div><span class="badge skip">● ATLA</span></div>
+  </div>
+
+  <div class="row">
+    <div class="main">
+      <div class="t">Y İlçe Belediyesi — Park Oyun Ekipmanı Alımı</div>
+      <div class="meta">Akdeniz · ~₺1,5M · Açık ihale · Tek kriter fiyat</div>
+      <div class="reason"><b>Saf fiyat yarışı:</b> kalite puanı yok; premium farkınız görünmez kalır. Düşük bütçe + uzak lojistik marjı eritir.</div>
+    </div>
+    <div class="crit p">En düşük<br>fiyat</div>
+    <div class="score"><div class="fit lo">34</div><div class="flbl">Fit skoru</div><span class="badge skip">● ATLA</span></div>
+  </div>
+
+  <div class="hon">
+    <b>Dürüst sınır:</b> Bu ekran <b>temsilî örnek veriyle</b> hazırlanmıştır — belediye adları ve rakamlar gösterim amaçlıdır.
+    Canlı sistemde EKAP ilan akışına bağlanır; skorlar açıklamalı ve izlenebilirdir. <b>Sistem fikir sunar — kararı siz verirsiniz.</b>
+  </div>
+  <div class="foot">
+    <b>Sovereign Core · İhale Zekâsı</b> — sinyali sıralı, açıklamalı öneriye çeviren aynı motor (SCIE).<br>
+    Ceylan Belin · MarTech Stratejisti &amp; Veri Mühendisi · sovereign.smyrnaandsable.com
+  </div>
+</div>
+</body></html>
